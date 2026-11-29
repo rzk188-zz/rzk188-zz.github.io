@@ -111,7 +111,7 @@ function renderPlayerStatus(status) {
     element.classList.add(`status-${state}`);
     const description = playerCount === null
       ? "目前暫時無法取得在線人數"
-      : `連線版本 1.21 到 26.2，目前線上 ${playerCount} 人`;
+      : `連線版本 1.21.4，目前線上 ${playerCount} 人`;
     element.setAttribute("aria-label", `${description}，查看在線紀錄`);
     element.title = description;
   });
@@ -139,8 +139,16 @@ async function fetchPlayerStatus() {
   }
 }
 
-fetchPlayerStatus();
-window.setInterval(fetchPlayerStatus, 60_000);
+if (document.querySelector("[data-server-status]")) {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(fetchPlayerStatus, { timeout: 1_500 });
+  } else {
+    window.setTimeout(fetchPlayerStatus, 500);
+  }
+  window.setInterval(() => {
+    if (!document.hidden) fetchPlayerStatus();
+  }, 60_000);
+}
 
 const revealItems = document.querySelectorAll(".reveal");
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -206,7 +214,7 @@ function createHeroSupporterItem(record) {
   avatar.decoding = "async";
   avatar.referrerPolicy = "no-referrer";
   avatar.addEventListener("error", () => {
-    avatar.src = "/server-icon-v2.webp?v=20260803-imagefix1";
+    avatar.src = "/server-icon.png";
   }, { once: true });
 
   const info = document.createElement("p");
@@ -260,13 +268,13 @@ function renderSponsors(records) {
 }
 
 async function fetchSponsorData() {
-  const endpoints = [`/sponsors.json?v=${Date.now()}`, body.dataset.sponsorApi || "/api/sponsors"];
+  const endpoints = ["/sponsors.json", body.dataset.sponsorApi || "/api/sponsors"];
 
   for (const endpoint of endpoints) {
     try {
       const response = await fetch(endpoint, {
         headers: { Accept: "application/json" },
-        cache: "no-store",
+        cache: endpoint === "/sponsors.json" ? "no-cache" : "no-store",
       });
       if (!response.ok) continue;
       const payload = await response.json();
@@ -282,7 +290,9 @@ async function fetchSponsorData() {
   renderSponsors([]);
 }
 
-fetchSponsorData();
+if (document.querySelector("[data-hero-supporter-list]")) {
+  fetchSponsorData();
+}
 
 function cleanAnnouncementLine(value) {
   return String(value || "")
@@ -546,6 +556,10 @@ async function fetchAnnouncementData() {
   }
 }
 
-fetchAnnouncementData();
-window.setInterval(fetchAnnouncementData, 5 * 60_000);
-setupAnnouncementControls();
+if (document.querySelector("[data-announcement-feed]")) {
+  setupAnnouncementControls();
+  fetchAnnouncementData();
+  window.setInterval(() => {
+    if (!document.hidden) fetchAnnouncementData();
+  }, 5 * 60_000);
+}
