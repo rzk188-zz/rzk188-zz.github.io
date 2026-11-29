@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#161312">
   <title>伺服器指南｜好玩一直玩</title>
-  <meta name="description" content="好玩一直玩 Minecraft 伺服器指南：連線方式、新手操作、空島、領地、資源世界與特色系統。">
+  <meta name="description" content="好玩一直玩 Minecraft 伺服器指南：空島、領地、畫布、社交情緣、傳送與便利系統完整操作說明。">
   <meta property="og:title" content="伺服器指南｜好玩一直玩">
-  <meta property="og:description" content="新手起步、空島與領地、資源世界及特色系統，快速找到你要的玩法說明。">
+  <meta property="og:description" content="新手起步、各世界完整指令、社交情緣與便利系統，快速找到你要的玩法說明。">
   <meta property="og:type" content="website">
   <link rel="icon" href="server-icon.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=20260804">
   <link rel="stylesheet" href="commands.css?v=20260804">
   <link rel="stylesheet" href="theme.css?v=20260804">
-  <link rel="stylesheet" href="server-guide.css?v=20261129">
+  <link rel="stylesheet" href="server-guide.css?v=20261129-guide2">
 </head>
 <body class="guide-page server-guide-page">
   <a class="skip-link" href="#guide-contents">前往指南內容</a>
@@ -42,14 +42,14 @@
       <div class="guide-hero-content">
         <p>SERVER GUIDE · 好玩一直玩</p>
         <h1 id="guide-title">伺服器指南</h1>
-        <span>新手起步、空島與領地、資源世界及特色系統，快速找到你要的玩法說明。</span>
+        <span>新手操作、各世界完整指令、社交情緣與便利系統，快速查找玩法說明。</span>
       </div>
     </section>
 
     <section class="guide-tools" aria-label="指南搜尋與連線資訊">
       <label class="guide-search" for="guide-search-input">
         <span>搜尋指南</span>
-        <input id="guide-search-input" type="search" placeholder="試試搜尋：空島、領地、寵物……" autocomplete="off" aria-controls="guide-contents" data-guide-search>
+        <input id="guide-search-input" type="search" placeholder="試試搜尋：空島銀行、領地、情緣、鎖箱……" autocomplete="off" aria-controls="guide-contents" data-guide-search>
       </label>
       <div class="guide-server-brief" aria-label="伺服器快速資訊">
         <p>
@@ -69,9 +69,9 @@
         <p>指南分類</p>
         <nav aria-label="指南目錄">
           <a href="#getting-started">開始遊玩</a>
-          <a href="#worlds-and-builds">世界與建設</a>
-          <a href="#server-systems">特色系統</a>
-          <a href="#community-and-rules">社群與規範</a>
+          <a href="#worlds-and-builds">空島與領地</a>
+          <a href="#server-systems">社交與便利系統</a>
+          <a href="#community-and-rules">傳送與社群</a>
         </nav>
         <a class="sidebar-discord" href="https://discord.gg/cj9Q2KJggV" target="_blank" rel="noopener noreferrer">加入 Discord 社群 ↗</a>
       </aside>
@@ -104,39 +104,159 @@
 
         <section class="guide-section server-guide-section" id="worlds-and-builds" data-guide-section>
           <header class="guide-section-heading">
-            <p>02 · WORLDS &amp; BUILDS</p>
-            <h2>世界與建設</h2>
-            <span>不同世界各有用途；採集前先確認所在世界與建築保護方式。</span>
+            <p>02 · ISLANDS &amp; CLAIMS</p>
+            <h2>空島與領地</h2>
+            <span>空島、領地與畫布世界的完整指令，包含成員權限與建築設定。</span>
           </header>
           <div class="server-guide-grid">
-            <article class="server-guide-card" data-guide-card data-search="空島 skyblock 領取 加入 好友 島嶼 升級 邊界 新手箱">
+            <article class="server-guide-card guide-card-wide" data-guide-card data-search="空島 skyblock 領取 加入 好友 島嶼 升級 邊界 新手箱 小兵 指令 銀行 排行 信任 成員權限">
               <span>空島</span>
               <h3>領取空島或加入夥伴</h3>
               <p>可以領取自己的空島，也能加入其他玩家的空島。島嶼提供升級選項，例如擴大邊界；建立空島後還會有新手箱。</p>
+              <details class="guide-accordion">
+                <summary>展開空島完整指令</summary>
+                <div class="guide-command-groups">
+                  <section>
+                    <h4>基本指令</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/is</code></dt><dd>打開空島主介面</dd></div>
+                      <div><dt><code data-copy-command>/is home</code></dt><dd>回到空島傳送點</dd></div>
+                      <div><dt><code data-copy-command>/is settings</code></dt><dd>控制空島設定</dd></div>
+                      <div><dt><code data-copy-command>/is setwarp &lt;名稱&gt;</code></dt><dd>設置空島傳送點</dd></div>
+                      <div><dt><code data-copy-command>/is delwarp &lt;名稱&gt;</code></dt><dd>刪除空島傳送點</dd></div>
+                      <div><dt><code data-copy-command>/is warp &lt;玩家&gt;</code></dt><dd>傳送到指定玩家空島</dd></div>
+                      <div><dt><code data-copy-command>/is visit &lt;玩家&gt;</code></dt><dd>參觀其他玩家的空島</dd></div>
+                      <div><dt><code data-copy-command>/is value</code></dt><dd>查看空島總價值</dd></div>
+                      <div><dt><code data-copy-command>/is level</code></dt><dd>查看空島等級與經驗</dd></div>
+                      <div><dt><code data-copy-command>/is top</code></dt><dd>查看空島排行榜</dd></div>
+                      <div><dt><code data-copy-command>/is bank</code></dt><dd>開啟空島銀行介面</dd></div>
+                      <div><dt><code data-copy-command>/is deposit &lt;資源&gt; &lt;數量&gt;</code></dt><dd>存入金錢或資源到島嶼銀行</dd></div>
+                      <div><dt><code data-copy-command>/is withdraw &lt;資源&gt; &lt;數量&gt;</code></dt><dd>從島嶼銀行取出金錢或資源</dd></div>
+                      <div><dt><code data-copy-command>/is fly</code></dt><dd>開啟空島飛行</dd></div>
+                      <div><dt><code data-copy-command>/is join &lt;玩家&gt;</code></dt><dd>接受空島邀請</dd></div>
+                      <div><dt><code data-copy-command>/is rewards</code></dt><dd>領取空島獎勵</dd></div>
+                      <div><dt><code data-copy-command>/is help</code></dt><dd>查看所有可用空島指令</dd></div>
+                    </dl>
+                  </section>
+                  <section>
+                    <h4>玩家管理</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/is invite &lt;玩家&gt;</code></dt><dd>邀請玩家加入空島</dd></div>
+                      <div><dt><code data-copy-command>/is trust &lt;玩家&gt;</code></dt><dd>設為信任成員，允許互動方塊</dd></div>
+                      <div><dt><code data-copy-command>/is untrust &lt;玩家&gt;</code></dt><dd>取消信任</dd></div>
+                      <div><dt><code data-copy-command>/is kick &lt;玩家&gt;</code></dt><dd>踢出空島成員</dd></div>
+                      <div><dt><code data-copy-command>/is promote &lt;玩家&gt;</code></dt><dd>提升成員等級</dd></div>
+                      <div><dt><code data-copy-command>/is demote &lt;玩家&gt;</code></dt><dd>降低成員等級</dd></div>
+                      <div><dt><code data-copy-command>/is members</code></dt><dd>查看成員列表</dd></div>
+                      <div><dt><code data-copy-command>/is permissions</code></dt><dd>編輯成員權限</dd></div>
+                    </dl>
+                  </section>
+                </div>
+                <p class="guide-inline-note">空島等級、價值與銀行資源會影響排行榜位置；部分功能需要特定權限才能使用。</p>
+                <p class="guide-inline-warning"><strong>重要提醒：</strong>刪除或加入其他玩家空島前，務必先移除原空島小兵。</p>
+              </details>
             </article>
             <article class="server-guide-card" data-guide-card data-search="資源世界 採集 挖礦 重置 刷新 每月 領地">
               <span>資源採集</span>
               <h3>資源世界每月刷新</h3>
               <p>資源世界供玩家採集資源，不能在這裡設置領地，並且每月刷新。重要建築與物品請放在適合長期遊玩的世界。</p>
             </article>
-            <article class="server-guide-card" data-guide-card data-search="生存世界 領地 木鋤 左鍵 右鍵 選範圍 保護 建築">
+            <article class="server-guide-card guide-card-wide" data-guide-card data-search="生存世界 領地 木鋤 左鍵 右鍵 選範圍 保護 建築 res create remove list tp sethome delhome home rename info set padd pdel expand message select size">
               <span>建築保護</span>
               <h3>在生存世界建立領地</h3>
               <p>生存世界可建立領地。使用<strong>木鋤</strong>並以左右鍵選取範圍，保護自己的建築與空間。</p>
+              <details class="guide-accordion">
+                <summary>展開領地完整指令</summary>
+                <div class="guide-command-groups">
+                  <section>
+                    <h4>基本指令</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/res create &lt;名稱&gt;</code></dt><dd>先用木鋤選取範圍，再創建領地</dd></div>
+                      <div><dt><code data-copy-command>/res remove &lt;名稱&gt;</code></dt><dd>刪除領地</dd></div>
+                      <div><dt><code data-copy-command>/res list</code></dt><dd>查看你擁有的所有領地</dd></div>
+                      <div><dt><code data-copy-command>/res tp &lt;名稱&gt;</code></dt><dd>傳送至自己的領地</dd></div>
+                      <div><dt><code data-copy-command>/sethome</code></dt><dd>設定為家</dd></div>
+                      <div><dt><code data-copy-command>/delhome &lt;名稱&gt;</code></dt><dd>刪除家</dd></div>
+                      <div><dt><code data-copy-command>/home</code></dt><dd>傳送至家</dd></div>
+                      <div><dt><code data-copy-command>/res rename &lt;舊名&gt; &lt;新名&gt;</code></dt><dd>修改領地名稱</dd></div>
+                      <div><dt><code data-copy-command>/res info</code></dt><dd>查看目前站立地區的領地資訊</dd></div>
+                      <div><dt><code data-copy-command>/res set</code></dt><dd>設定領地內選項</dd></div>
+                    </dl>
+                  </section>
+                  <section>
+                    <h4>玩家邀請與進階設定</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/res padd &lt;領地&gt; &lt;玩家&gt;</code></dt><dd>加入該領地共同擁有者</dd></div>
+                      <div><dt><code data-copy-command>/res pdel &lt;領地&gt; &lt;玩家&gt;</code></dt><dd>移除共同擁有者</dd></div>
+                      <div><dt><code data-copy-command>/res expand &lt;領地名&gt; &lt;格數&gt;</code></dt><dd>朝你面向的方位擴展領地</dd></div>
+                      <div><dt><code data-copy-command>/res message enter &lt;訊息&gt;</code></dt><dd>設定進入領地時顯示的訊息</dd></div>
+                      <div><dt><code data-copy-command>/res message leave &lt;訊息&gt;</code></dt><dd>設定離開領地時顯示的訊息</dd></div>
+                      <div><dt><code data-copy-command>/res select size</code></dt><dd>查看目前選取範圍大小</dd></div>
+                    </dl>
+                  </section>
+                </div>
+                <p class="guide-inline-note">用木鋤左右鍵選取範圍。領地數量與面積可能有限制。</p>
+              </details>
             </article>
             <article class="server-guide-card" data-guide-card data-search="畫布 免費 領地 地塊 建築">
               <span>免費建地</span>
               <h3>前往畫布領取一塊地</h3>
               <p>想先找地方開始建設，也可以前往<strong>畫布</strong>免費領取一塊地。</p>
             </article>
+            <article class="server-guide-card guide-card-wide" data-guide-card data-search="畫布 plot 地皮 認領 免費自動 空地 delete 永久刪除 home sethome visit info list merge unlink 成員 權限 add remove trust deny undeny pvp greeting farewell time weather mob-cap">
+              <span>畫布世界</span>
+              <h3>地皮認領、成員權限與環境設定</h3>
+              <p>使用 <strong>/plot</strong> 指令管理自己的畫布地皮。分享建造權限前，先確認臨時允許與永久信任的差別。</p>
+              <details class="guide-accordion">
+                <summary>展開畫布世界完整指令</summary>
+                <div class="guide-command-groups">
+                  <section>
+                    <h4>基本功能</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/plot auto</code></dt><dd>自動認領最近的空地</dd></div>
+                      <div><dt><code data-copy-command>/plot claim</code></dt><dd>認領目前站立的地皮</dd></div>
+                      <div class="guide-command-danger"><dt><code data-copy-command>/plot delete</code></dt><dd><strong>放棄地皮並永久刪除，執行前請確認。</strong></dd></div>
+                      <div><dt><code data-copy-command>/plot home</code></dt><dd>傳送回你的地皮</dd></div>
+                      <div><dt><code data-copy-command>/plot sethome</code></dt><dd>設定地皮回家點</dd></div>
+                      <div><dt><code data-copy-command>/plot visit &lt;玩家名&gt;</code></dt><dd>拜訪其他玩家地皮</dd></div>
+                      <div><dt><code data-copy-command>/plot info</code></dt><dd>查看目前地皮資訊</dd></div>
+                      <div><dt><code data-copy-command>/plot list</code></dt><dd>查看你擁有的地皮清單</dd></div>
+                      <div><dt><code data-copy-command>/plot merge</code></dt><dd>合併畫布，富豪以上頭銜玩家可使用</dd></div>
+                      <div><dt><code data-copy-command>/plot unlink</code></dt><dd>解除合併畫布</dd></div>
+                    </dl>
+                  </section>
+                  <section>
+                    <h4>地皮成員與權限</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/plot add &lt;玩家&gt;</code></dt><dd>臨時允許玩家建造，下線後失效</dd></div>
+                      <div><dt><code data-copy-command>/plot trust &lt;玩家&gt;</code></dt><dd>永久允許玩家建造</dd></div>
+                      <div><dt><code data-copy-command>/plot remove &lt;玩家&gt;</code></dt><dd>移除該玩家的臨時或永久建造權限</dd></div>
+                      <div><dt><code data-copy-command>/plot deny &lt;玩家&gt;</code></dt><dd>封鎖玩家進入地皮</dd></div>
+                      <div><dt><code data-copy-command>/plot undeny &lt;玩家&gt;</code></dt><dd>取消封鎖</dd></div>
+                    </dl>
+                  </section>
+                  <section>
+                    <h4>地皮功能設定</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/plot flag set pvp deny</code></dt><dd>禁止 PvP</dd></div>
+                      <div><dt><code data-copy-command>/plot flag set greeting &lt;訊息&gt;</code></dt><dd>設定歡迎訊息</dd></div>
+                      <div><dt><code data-copy-command>/plot flag set farewell &lt;訊息&gt;</code></dt><dd>設定離開訊息</dd></div>
+                      <div><dt><code data-copy-command>/plot flag set time 0</code></dt><dd>設定為永遠白天</dd></div>
+                      <div><dt><code data-copy-command>/plot flag set weather clear</code></dt><dd>設定永遠晴天</dd></div>
+                      <div><dt><code data-copy-command>/plot flag set mob-cap 0</code></dt><dd>設定畫布內不生怪</dd></div>
+                    </dl>
+                  </section>
+                </div>
+              </details>
+            </article>
           </div>
         </section>
 
         <section class="guide-section server-guide-section" id="server-systems" data-guide-section>
           <header class="guide-section-heading">
-            <p>03 · SERVER SYSTEMS</p>
-            <h2>特色系統</h2>
-            <span>幾個常用的小技巧，讓日常採集與外觀管理更順手。</span>
+            <p>03 · SOCIAL &amp; CONVENIENCE</p>
+            <h2>社交與便利系統</h2>
+            <span>情緣互動、電梯、鎖箱、箱子商城與常用物品操作。</span>
           </header>
           <div class="server-guide-grid">
             <article class="server-guide-card" data-guide-card data-search="一鍵砍樹 斧頭 蹲下 Shift 樹木 採集">
@@ -154,16 +274,71 @@
               <h3>管理寵物或開始騎乘</h3>
               <p>對寵物<strong>蹲下並按右鍵</strong>開啟介面，再切換外觀或進行騎乘。</p>
             </article>
+            <article class="server-guide-card" data-guide-card data-search="社交 情緣 好友 親密度 等級 任務 移動 挖掘 擊敗生物 雙人互動 排行榜">
+              <span>社交情緣</span>
+              <h3>相處累積親密度與情緣等級</h3>
+              <p>好友彼此靠近相處可逐步提升好友親密度；情緣伴侶待在彼此身旁時，情緣親密度會自動增加。</p>
+              <ul class="guide-detail-list">
+                <li>親密度達到指定門檻後，情緣等級會自動提升。</li>
+                <li>情緣任務包含移動、挖掘方塊、擊敗生物與雙人互動。</li>
+                <li>情緣排行榜依照親密度排名。</li>
+              </ul>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="電梯 鐵方塊 空白鍵 跳躍 上樓 蹲下 下樓">
+              <span>電梯功能</span>
+              <h3>用鐵方塊搭乘電梯</h3>
+              <p>放置<strong>鐵方塊</strong>即可作為電梯使用。站在電梯上按空白鍵上樓，蹲下則下樓。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="鎖箱 鎖箱子 告示牌 容器 權限 玩家ID 右鍵">
+              <span>鎖箱</span>
+              <h3>用告示牌管理容器權限</h3>
+              <p>將告示牌放在箱子等容器上即可上鎖，並透過告示牌授權或移除玩家。</p>
+              <ol class="guide-detail-list">
+                <li>右鍵點擊已上鎖的告示牌。</li>
+                <li>新增權限時，在新的行列輸入玩家 ID；移除權限時，刪除該玩家 ID。</li>
+              </ol>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="物品 命名 著名 sign 指令 手持">
+              <span>物品操作</span>
+              <h3>替手持物品命名</h3>
+              <p>手持想要命名的物品，輸入 <code data-copy-command>/sign</code> 即可命名。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="舉起箱子 搬運 蹲下 右鍵 木桶 終界箱">
+              <span>物品搬運</span>
+              <h3>舉起箱子與容器</h3>
+              <p>蹲下並按右鍵可拿起箱子、木桶或終界箱。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="箱子商城 商店 買賣 手持物品 左鍵 價格 聊天室 告示牌 設定">
+              <span>箱子商城</span>
+              <h3>建立自己的箱子商店</h3>
+              <ol class="guide-detail-list">
+                <li>手持想買賣的物品，對箱子按左鍵。</li>
+                <li>在聊天室輸入價格，即可建立商店。</li>
+                <li>建立後右鍵點擊告示牌，可更改商店設定。</li>
+              </ol>
+            </article>
           </div>
         </section>
 
         <section class="guide-section server-guide-section" id="community-and-rules" data-guide-section>
           <header class="guide-section-heading">
-            <p>04 · COMMUNITY</p>
-            <h2>社群與規範</h2>
-            <span>遇到問題時先查遊戲內說明，也可以到 Discord 查看公告或詢問。</span>
+            <p>04 · TELEPORT &amp; COMMUNITY</p>
+            <h2>傳送與社群</h2>
+            <span>使用玩家傳送請求，或透過社群取得最新公告與協助。</span>
           </header>
           <div class="server-guide-grid">
+            <article class="server-guide-card guide-card-wide" data-guide-card data-search="傳送 tpa tpahere tpyes tpaccept tpno tpdeny 玩家 請求 接受 拒絕">
+              <span>玩家傳送</span>
+              <h3>傳送請求指令</h3>
+              <dl class="guide-command-list guide-command-list-compact">
+                <div><dt><code data-copy-command>/tpa &lt;玩家&gt;</code></dt><dd>請求傳送到該玩家</dd></div>
+                <div><dt><code data-copy-command>/tpahere &lt;玩家&gt;</code></dt><dd>請求該玩家傳送到你的位置</dd></div>
+                <div><dt><code data-copy-command>/tpyes</code></dt><dd>接受傳送請求</dd></div>
+                <div><dt><code data-copy-command>/tpaccept</code></dt><dd>接受傳送請求</dd></div>
+                <div><dt><code data-copy-command>/tpno</code></dt><dd>拒絕傳送請求</dd></div>
+                <div><dt><code data-copy-command>/tpdeny</code></dt><dd>拒絕傳送請求</dd></div>
+              </dl>
+            </article>
             <article class="server-guide-card" data-guide-card data-search="黏液指南書 選單 說明 遊戲內 查詢 系統">
               <span>查找說明</span>
               <h3>用選單與指南書找答案</h3>
@@ -205,6 +380,47 @@
       const empty = document.querySelector("[data-guide-empty]");
       if (!input || !cards.length || !result || !empty) return;
 
+      const toast = document.querySelector("[data-toast]");
+      let toastTimer;
+      const notify = (message) => {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add("show");
+        window.clearTimeout(toastTimer);
+        toastTimer = window.setTimeout(() => toast.classList.remove("show"), 1800);
+      };
+
+      document.querySelectorAll("[data-copy-command]").forEach((command) => {
+        const value = command.textContent.trim();
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "guide-command-copy";
+        button.textContent = "複製";
+        button.setAttribute("aria-label", `複製指令 ${value}`);
+        button.addEventListener("click", async () => {
+          try {
+            if (navigator.clipboard && window.isSecureContext) {
+              await navigator.clipboard.writeText(value);
+            } else {
+              const field = document.createElement("textarea");
+              field.value = value;
+              field.setAttribute("readonly", "");
+              field.style.position = "fixed";
+              field.style.left = "-9999px";
+              document.body.append(field);
+              field.select();
+              const copied = document.execCommand("copy");
+              field.remove();
+              if (!copied) throw new Error("copy failed");
+            }
+            notify(`已複製：${value}`);
+          } catch {
+            notify(`請手動複製：${value}`);
+          }
+        });
+        command.after(button);
+      });
+
       const update = () => {
         const query = input.value.trim().toLocaleLowerCase("zh-Hant");
         let visible = 0;
@@ -212,6 +428,7 @@
           const haystack = `${card.dataset.search || ""} ${card.textContent || ""}`.toLocaleLowerCase("zh-Hant");
           const matches = !query || haystack.includes(query);
           card.hidden = !matches;
+          if (query) card.querySelectorAll(".guide-accordion").forEach((accordion) => { accordion.open = matches; });
           if (matches) visible += 1;
         });
         sections.forEach((section) => {
