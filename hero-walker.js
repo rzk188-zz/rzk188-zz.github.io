@@ -16,16 +16,16 @@
   }
 
   function facingAt(progress) {
-    if (progress < 0.475) return faceRight;
+    if (progress < 0.49) return faceRight;
 
-    if (progress < 0.525) {
-      const turn = smoothStep((progress - 0.475) / 0.05);
+    if (progress < 0.51) {
+      const turn = smoothStep((progress - 0.49) / 0.02);
       return faceRight + (faceLeft - faceRight) * turn;
     }
 
-    if (progress < 0.975) return faceLeft;
+    if (progress < 0.99) return faceLeft;
 
-    const turn = smoothStep((progress - 0.975) / 0.025);
+    const turn = smoothStep((progress - 0.99) / 0.01);
     return faceLeft + (faceRight - faceLeft) * turn;
   }
 
@@ -93,8 +93,8 @@
         height: Math.max(1, Math.round(bounds.height)),
         model: 'slim',
         enableControls: false,
-        zoom: 0.82,
-        pixelRatio: Math.min(window.devicePixelRatio || 1, 1.5),
+        zoom: 0.9,
+        pixelRatio: 1,
         animation: walking,
       });
 
