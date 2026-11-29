@@ -138,6 +138,13 @@ body.server-guide-page {
   margin-top: 56px;
 }
 
+.server-guide-page .guide-sidebar nav {
+  max-height: calc(100vh - var(--header-height) - 48px);
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+}
+
 .server-guide-page .guide-sidebar {
   border-left-color: rgba(251, 146, 60, 0.35);
 }
@@ -351,6 +358,9 @@ body.server-guide-page {
     display: flex;
     gap: 20px;
     overflow-x: auto;
+    overflow-y: hidden;
+    max-height: none;
+    padding-right: 0;
     scrollbar-width: none;
   }
 
