@@ -562,3 +562,229 @@ img {
 .copy-toast.show {
   transform: translateX(-50%) translateY(0);
 }
+
+
+/* Lightweight roaming pixel characters for the homepage hero. */
+.hero-walkers {
+  position: absolute;
+  inset: calc(var(--header-height) + 8px) 0 12px;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-walker {
+  position: absolute;
+  top: var(--walker-lane);
+  left: var(--walker-rest);
+  width: 32px;
+  height: 48px;
+  transform-origin: center bottom;
+  animation: hero-walker-route var(--walker-speed) linear var(--walker-delay) infinite;
+}
+
+.hero-walker::before {
+  position: absolute;
+  left: 4px;
+  bottom: -5px;
+  width: 24px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(13, 9, 20, 0.7);
+  content: "";
+}
+
+.hero-walker__figure {
+  position: relative;
+  display: block;
+  width: 32px;
+  height: 48px;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 4px 3px rgba(14, 8, 24, 0.36));
+  animation: hero-walker-bob 520ms steps(2, end) infinite;
+}
+
+.hero-walker__head,
+.hero-walker__body,
+.hero-walker__arm,
+.hero-walker__leg {
+  position: absolute;
+  display: block;
+}
+
+.hero-walker__head {
+  z-index: 3;
+  top: 0;
+  left: 7px;
+  width: 18px;
+  height: 17px;
+  background: var(--walker-skin);
+  box-shadow: inset -2px -1px rgba(35, 20, 33, 0.18);
+}
+
+.hero-walker__head::before {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 6px;
+  background: var(--walker-hair);
+  box-shadow: -2px 5px 0 -1px var(--walker-hair), 13px 5px 0 -1px var(--walker-hair);
+  content: "";
+}
+
+.hero-walker__head::after {
+  position: absolute;
+  top: 10px;
+  left: 4px;
+  width: 3px;
+  height: 3px;
+  background: #241b2a;
+  box-shadow: 7px 0 #241b2a, 3px 4px 0 -1px #9b4f5e;
+  content: "";
+}
+
+.hero-walker__body {
+  z-index: 2;
+  top: 17px;
+  left: 5px;
+  width: 22px;
+  height: 16px;
+  background: var(--walker-shirt);
+  box-shadow: inset -4px 0 rgba(30, 16, 42, 0.22), inset 0 -3px rgba(30, 16, 42, 0.12);
+}
+
+.hero-walker__arm {
+  z-index: 1;
+  top: 18px;
+  width: 6px;
+  height: 17px;
+  background: linear-gradient(to bottom, var(--walker-shirt) 0 72%, var(--walker-skin) 72% 100%);
+  transform-origin: center 3px;
+  animation: hero-walker-swing 520ms steps(2, end) infinite;
+}
+
+.hero-walker__arm--left {
+  left: 0;
+}
+
+.hero-walker__arm--right {
+  right: 0;
+  animation-delay: -260ms;
+}
+
+.hero-walker__leg {
+  z-index: 1;
+  top: 32px;
+  width: 7px;
+  height: 16px;
+  background: linear-gradient(to bottom, var(--walker-pants) 0 78%, #292131 78% 100%);
+  transform-origin: center 2px;
+  animation: hero-walker-step 520ms steps(2, end) infinite;
+}
+
+.hero-walker__leg--left {
+  left: 9px;
+}
+
+.hero-walker__leg--right {
+  right: 9px;
+  animation-delay: -260ms;
+}
+
+.hero-walker--rose {
+  --walker-skin: #f1c29c;
+  --walker-hair: #332338;
+  --walker-shirt: #ff758f;
+  --walker-pants: #56406e;
+  --walker-lane: 14%;
+  --walker-rest: 17%;
+  --walker-speed: 39s;
+  --walker-delay: -13s;
+  --walker-scale: 0.88;
+}
+
+.hero-walker--cyan {
+  --walker-skin: #e8b995;
+  --walker-hair: #26313d;
+  --walker-shirt: #70d6ff;
+  --walker-pants: #354765;
+  --walker-lane: 45%;
+  --walker-rest: 54%;
+  --walker-speed: 34s;
+  --walker-delay: -23s;
+  --walker-scale: 1.02;
+}
+
+.hero-walker--gold {
+  --walker-skin: #f2c8a5;
+  --walker-hair: #4a3028;
+  --walker-shirt: #ffd166;
+  --walker-pants: #58644c;
+  --walker-lane: 79%;
+  --walker-rest: 82%;
+  --walker-speed: 46s;
+  --walker-delay: -6s;
+  --walker-scale: 0.78;
+}
+
+@keyframes hero-walker-route {
+  0% {
+    left: -7%;
+    transform: scaleX(1) scale(var(--walker-scale));
+  }
+  49% {
+    left: 105%;
+    transform: scaleX(1) scale(var(--walker-scale));
+  }
+  50% {
+    left: 105%;
+    transform: scaleX(-1) scale(var(--walker-scale));
+  }
+  99% {
+    left: -7%;
+    transform: scaleX(-1) scale(var(--walker-scale));
+  }
+  100% {
+    left: -7%;
+    transform: scaleX(1) scale(var(--walker-scale));
+  }
+}
+
+@keyframes hero-walker-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes hero-walker-swing {
+  0%, 100% { transform: rotate(17deg); }
+  50% { transform: rotate(-17deg); }
+}
+
+@keyframes hero-walker-step {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(14deg); }
+}
+
+@media (max-width: 768px) {
+  .hero-walker--cyan {
+    display: none;
+  }
+
+  .hero-walker--rose {
+    --walker-lane: 20%;
+    --walker-scale: 0.72;
+  }
+
+  .hero-walker--gold {
+    --walker-lane: 83%;
+    --walker-scale: 0.68;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-walkers {
+    display: none;
+  }
+}
