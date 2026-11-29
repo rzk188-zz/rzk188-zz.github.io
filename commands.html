@@ -3,15 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1a181d">
-  <title>遊玩教學｜好玩一直玩</title>
-  <meta name="description" content="好玩一直玩 Minecraft 伺服器遊玩教學">
+  <meta name="theme-color" content="#161312">
+  <title>伺服器指南｜好玩一直玩</title>
+  <meta name="description" content="好玩一直玩 Minecraft 伺服器指南：連線方式、新手操作、空島、領地、資源世界與特色系統。">
+  <meta property="og:title" content="伺服器指南｜好玩一直玩">
+  <meta property="og:description" content="新手起步、空島與領地、資源世界及特色系統，快速找到你要的玩法說明。">
+  <meta property="og:type" content="website">
   <link rel="icon" href="server-icon.png" type="image/png">
   <link rel="stylesheet" href="styles.css?v=20260804">
   <link rel="stylesheet" href="commands.css?v=20260804">
   <link rel="stylesheet" href="theme.css?v=20260804">
+  <link rel="stylesheet" href="server-guide.css?v=20261129">
 </head>
-<body class="guide-page">
+<body class="guide-page server-guide-page">
+  <a class="skip-link" href="#guide-contents">前往指南內容</a>
+
   <header class="site-header guide-header scrolled" data-header>
     <a class="brand" href="index.html" aria-label="回到好玩一直玩首頁">
       <img src="server-icon.png" alt="" width="56" height="56">
@@ -20,7 +26,7 @@
     <nav class="main-nav" id="main-nav" aria-label="主要導覽" data-nav>
       <a href="index.html">首頁</a>
       <a href="shop.html">贊助</a>
-      <a href="commands.html" aria-current="page">遊玩教學</a>
+      <a href="commands.html" aria-current="page">伺服器指南</a>
       <a href="rules.html">伺服器規範</a>
     </nav>
     <a class="header-discord" href="https://discord.gg/cj9Q2KJggV" target="_blank" rel="noopener noreferrer">Discord 社群</a>
@@ -29,71 +35,195 @@
     </button>
   </header>
 
-  <main class="guide-container" style="max-width: 900px; margin: 3rem auto; padding: 0 1.5rem;">
-    <section class="guide-section">
-      <div class="guide-heading" style="text-align: center; margin-bottom: 3rem;">
-        <p class="eyebrow" style="color: #fb923c; font-weight: 800; letter-spacing: 2px; font-size: 0.8rem; margin-bottom: 0.5rem;">GAMEPLAY GUIDE</p>
-        <h2 style="font-size: 2.2rem; font-weight: 800; color: #f3edf1; margin: 0 0 0.5rem 0;">遊玩教學</h2>
-        <p style="color: #c8bdc4; font-size: 1.05rem; margin: 0;">掌握伺服器核心機制，展開您的精彩冒險！</p>
-      </div>
-
-      <div class="guide-content-grid" style="display: flex; flex-direction: column; gap: 2rem;">
-        
-        <!-- 1. 新手起手與基礎操作 -->
-        <div class="guide-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2rem; backdrop-filter: blur(12px);">
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #fb923c; margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>🧭</span> 新手起手與基礎操作
-          </h3>
-          <ul style="margin: 0; padding-left: 1.25rem; color: #f3edf1; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.6;">
-            <li>進入伺服器後，背包中會自動擁有兩樣核心物品：<strong>選單</strong> 與 <strong>黏液指南書</strong>。</li>
-            <li><strong>選單開啟方式</strong>：除了使用道具外，也可直接利用 <strong>「蹲下 (Shift) + F 鍵 (副手交換)」</strong> 快速開啟。</li>
-            <li><strong>一鍵砍樹</strong>：需使用斧頭道具，並保持 <strong>「蹲下 (Shift)」</strong> 狀態才可使用。</li>
-          </ul>
-        </div>
-
-        <!-- 2. 空島與新手福利 -->
-        <div class="guide-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2rem; backdrop-filter: blur(12px);">
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #fb923c; margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>🏝️</span> 空島與新手福利
-          </h3>
-          <ul style="margin: 0; padding-left: 1.25rem; color: #f3edf1; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.6;">
-            <li>剛進入伺服器，建議先<strong>領取空島</strong>，或是<strong>加入其他玩家的空島</strong>。</li>
-            <li>空島內提供各種<strong>升級選項</strong>，包含島嶼<strong>邊界大小</strong>等擴充。</li>
-            <li>創建空島後也會提供<strong>新手箱</strong>供玩家使用。</li>
-            <li>玩家亦可前往畫布<strong>免費領取一塊地</strong>。</li>
-          </ul>
-        </div>
-
-        <!-- 3. 世界分類與資源採集 -->
-        <div class="guide-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2rem; backdrop-filter: blur(12px);">
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #fb923c; margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>⛏️</span> 世界分類與資源採集
-          </h3>
-          <ul style="margin: 0; padding-left: 1.25rem; color: #f3edf1; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.6;">
-            <li><strong>資源世界</strong>：可供玩家採集資源，<strong>無法在此世界設置領地</strong>，<strong>每個月刷新一次</strong>。</li>
-            <li><strong>生存世界</strong>：可供玩家建立領地。建立領地需使用<strong>木鋤</strong>，並藉由<strong>左右鍵選取範圍</strong>。</li>
-          </ul>
-        </div>
-
-        <!-- 4. 外觀造型與坐騎管理 -->
-        <div class="guide-card" style="background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 20px; padding: 2rem; backdrop-filter: blur(12px);">
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #fb923c; margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;">
-            <span>✨</span> 外觀造型與坐騎管理
-          </h3>
-          <ul style="margin: 0; padding-left: 1.25rem; color: #f3edf1; display: flex; flex-direction: column; gap: 0.75rem; line-height: 1.6;">
-            <li><strong>翅膀類外觀</strong>：需放置在<strong>副手</strong>，才可正常顯示。</li>
-            <li><strong>寵物坐騎</strong>：需<strong>蹲下 + 右鍵</strong>開啟介面，切換外觀或進行騎乘。</li>
-          </ul>
-        </div>
-
+  <main>
+    <section class="guide-hero" aria-labelledby="guide-title">
+      <img src="xingling-world-20260716.webp?v=20260804-imagefix2" alt="好玩一直玩伺服器中的櫻花城鎮景色" width="2048" height="1152" fetchpriority="high">
+      <div class="guide-hero-shade" aria-hidden="true"></div>
+      <div class="guide-hero-content">
+        <p>SERVER GUIDE · 好玩一直玩</p>
+        <h1 id="guide-title">伺服器指南</h1>
+        <span>新手起步、空島與領地、資源世界及特色系統，快速找到你要的玩法說明。</span>
       </div>
     </section>
+
+    <section class="guide-tools" aria-label="指南搜尋與連線資訊">
+      <label class="guide-search" for="guide-search-input">
+        <span>搜尋指南</span>
+        <input id="guide-search-input" type="search" placeholder="試試搜尋：空島、領地、寵物……" autocomplete="off" aria-controls="guide-contents" data-guide-search>
+      </label>
+      <div class="guide-server-brief" aria-label="伺服器快速資訊">
+        <p>
+          <span>伺服器 IP</span>
+          <button type="button" data-copy="haowan.pro" aria-label="複製伺服器 IP haowan.pro">haowan.pro</button>
+        </p>
+        <p>
+          <span>版本與開放時間</span>
+          <strong>1.21.4 · 24hr 開放</strong>
+        </p>
+      </div>
+      <p class="guide-result" role="status" aria-live="polite" data-guide-result>載入指南索引……</p>
+    </section>
+
+    <div class="guide-layout" id="guide-contents">
+      <aside class="guide-sidebar" aria-label="指南分類">
+        <p>指南分類</p>
+        <nav aria-label="指南目錄">
+          <a href="#getting-started">開始遊玩</a>
+          <a href="#worlds-and-builds">世界與建設</a>
+          <a href="#server-systems">特色系統</a>
+          <a href="#community-and-rules">社群與規範</a>
+        </nav>
+        <a class="sidebar-discord" href="https://discord.gg/cj9Q2KJggV" target="_blank" rel="noopener noreferrer">加入 Discord 社群 ↗</a>
+      </aside>
+
+      <div class="guide-main">
+        <section class="guide-section server-guide-section" id="getting-started" data-guide-section>
+          <header class="guide-section-heading">
+            <p>01 · FIRST STEPS</p>
+            <h2>開始遊玩</h2>
+            <span>先連上伺服器，再用背包裡的工具熟悉基本操作。</span>
+          </header>
+          <div class="server-guide-grid">
+            <article class="server-guide-card" data-guide-card data-search="連線 伺服器 ip haowan.pro 1.21.4 版本 24小時 24hr 開放">
+              <span>連線資訊</span>
+              <h3>加入好玩一直玩</h3>
+              <p>伺服器位址是 <button class="inline-copy" type="button" data-copy="haowan.pro">haowan.pro</button>，首頁顯示的伺服器版本為 <strong>1.21.4</strong>，全天開放。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="新手 初次登入 背包 選單 黏液指南書 道具">
+              <span>初次登入</span>
+              <h3>先查看背包道具</h3>
+              <p>進入伺服器後，背包會有<strong>選單</strong>與<strong>黏液指南書</strong>。可以先打開選單瀏覽功能，再用指南書查找系統說明。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="選單 快捷鍵 Shift F 蹲下 副手交換 快速開啟">
+              <span>快捷操作</span>
+              <h3>快速開啟選單</h3>
+              <p>除了使用背包中的選單道具，也可以按住 <kbd>Shift</kbd> 再按 <kbd>F</kbd>（副手交換）快速開啟。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="guide-section server-guide-section" id="worlds-and-builds" data-guide-section>
+          <header class="guide-section-heading">
+            <p>02 · WORLDS &amp; BUILDS</p>
+            <h2>世界與建設</h2>
+            <span>不同世界各有用途；採集前先確認所在世界與建築保護方式。</span>
+          </header>
+          <div class="server-guide-grid">
+            <article class="server-guide-card" data-guide-card data-search="空島 skyblock 領取 加入 好友 島嶼 升級 邊界 新手箱">
+              <span>空島</span>
+              <h3>領取空島或加入夥伴</h3>
+              <p>可以領取自己的空島，也能加入其他玩家的空島。島嶼提供升級選項，例如擴大邊界；建立空島後還會有新手箱。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="資源世界 採集 挖礦 重置 刷新 每月 領地">
+              <span>資源採集</span>
+              <h3>資源世界每月刷新</h3>
+              <p>資源世界供玩家採集資源，不能在這裡設置領地，並且每月刷新。重要建築與物品請放在適合長期遊玩的世界。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="生存世界 領地 木鋤 左鍵 右鍵 選範圍 保護 建築">
+              <span>建築保護</span>
+              <h3>在生存世界建立領地</h3>
+              <p>生存世界可建立領地。使用<strong>木鋤</strong>並以左右鍵選取範圍，保護自己的建築與空間。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="畫布 免費 領地 地塊 建築">
+              <span>免費建地</span>
+              <h3>前往畫布領取一塊地</h3>
+              <p>想先找地方開始建設，也可以前往<strong>畫布</strong>免費領取一塊地。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="guide-section server-guide-section" id="server-systems" data-guide-section>
+          <header class="guide-section-heading">
+            <p>03 · SERVER SYSTEMS</p>
+            <h2>特色系統</h2>
+            <span>幾個常用的小技巧，讓日常採集與外觀管理更順手。</span>
+          </header>
+          <div class="server-guide-grid">
+            <article class="server-guide-card" data-guide-card data-search="一鍵砍樹 斧頭 蹲下 Shift 樹木 採集">
+              <span>採集技巧</span>
+              <h3>一鍵砍樹</h3>
+              <p>使用斧頭道具並保持<strong>蹲下（Shift）</strong>狀態，即可使用一鍵砍樹功能。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="翅膀 外觀 造型 副手 cosmetics">
+              <span>外觀造型</span>
+              <h3>讓翅膀正常顯示</h3>
+              <p>翅膀類外觀需要放在<strong>副手</strong>，才會正常顯示。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="寵物 坐騎 蹲下 右鍵 外觀 騎乘">
+              <span>寵物與坐騎</span>
+              <h3>管理寵物或開始騎乘</h3>
+              <p>對寵物<strong>蹲下並按右鍵</strong>開啟介面，再切換外觀或進行騎乘。</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="guide-section server-guide-section" id="community-and-rules" data-guide-section>
+          <header class="guide-section-heading">
+            <p>04 · COMMUNITY</p>
+            <h2>社群與規範</h2>
+            <span>遇到問題時先查遊戲內說明，也可以到 Discord 查看公告或詢問。</span>
+          </header>
+          <div class="server-guide-grid">
+            <article class="server-guide-card" data-guide-card data-search="黏液指南書 選單 說明 遊戲內 查詢 系統">
+              <span>查找說明</span>
+              <h3>用選單與指南書找答案</h3>
+              <p>不同系統的操作方式可能不同。先查看背包中的選單與黏液指南書，通常能更快找到對應功能。</p>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="規則 公平 外掛 偷竊 破壞 建築 紅石 延遲 掛機">
+              <span>友善遊玩</span>
+              <h3>一起維護公平與穩定</h3>
+              <p>請勿使用外掛或利用漏洞，也不要偷竊、破壞他人建築或建造造成伺服器延遲的高頻紅石裝置。離開前請關閉紅石機關。</p>
+              <a href="rules.html">閱讀完整伺服器規範 →</a>
+            </article>
+            <article class="server-guide-card" data-guide-card data-search="Discord 社群 公告 求助 管理員 最新消息">
+              <span>社群支援</span>
+              <h3>加入 Discord 社群</h3>
+              <p>查看伺服器最新公告，或在社群中尋求協助。</p>
+              <a href="https://discord.gg/cj9Q2KJggV" target="_blank" rel="noopener noreferrer">前往 Discord ↗</a>
+            </article>
+          </div>
+        </section>
+
+        <p class="guide-note guide-note-primary server-guide-note"><strong>小提醒</strong> 如果系統操作與這份指南不同，請以遊戲內選單、指南書及 Discord 最新公告為準。</p>
+        <p class="guide-empty" data-guide-empty hidden>找不到符合的指南。試試「空島」、「領地」或「寵物」等關鍵字。</p>
+      </div>
+    </div>
   </main>
 
-  <footer class="site-footer" style="text-align: center; padding: 2rem 1rem;">
+  <footer class="site-footer">
     <p>Minecraft is a trademark of Mojang Studios. This server is not affiliated with Mojang or Microsoft.</p>
   </footer>
+  <div class="copy-toast" role="status" aria-live="polite" data-toast></div>
 
   <script src="script.js?v=20260804"></script>
+  <script>
+    (() => {
+      const input = document.querySelector("[data-guide-search]");
+      const cards = [...document.querySelectorAll("[data-guide-card]")];
+      const sections = [...document.querySelectorAll("[data-guide-section]")];
+      const result = document.querySelector("[data-guide-result]");
+      const empty = document.querySelector("[data-guide-empty]");
+      if (!input || !cards.length || !result || !empty) return;
+
+      const update = () => {
+        const query = input.value.trim().toLocaleLowerCase("zh-Hant");
+        let visible = 0;
+        cards.forEach((card) => {
+          const haystack = `${card.dataset.search || ""} ${card.textContent || ""}`.toLocaleLowerCase("zh-Hant");
+          const matches = !query || haystack.includes(query);
+          card.hidden = !matches;
+          if (matches) visible += 1;
+        });
+        sections.forEach((section) => {
+          section.hidden = !section.querySelector("[data-guide-card]:not([hidden])");
+        });
+        empty.hidden = visible > 0;
+        result.textContent = query ? `找到 ${visible} 篇相關指南` : `共 ${cards.length} 篇指南，輸入關鍵字即可篩選`;
+      };
+
+      input.addEventListener("input", update);
+      update();
+    })();
+  </script>
 </body>
 </html>
