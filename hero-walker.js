@@ -4,8 +4,49 @@
 
   const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = walker.querySelector('.hero-skin-walker__canvas');
+  const faceRight = Math.PI / 2;
+  const faceLeft = -Math.PI / 2;
   let viewer = null;
+  let routeAnimation = null;
   let resizeFrame = 0;
+  let facingFrame = 0;
+
+  function smoothStep(value) {
+    return value * value * (3 - 2 * value);
+  }
+
+  function facingAt(progress) {
+    if (progress < 0.475) return faceRight;
+
+    if (progress < 0.525) {
+      const turn = smoothStep((progress - 0.475) / 0.05);
+      return faceRight + (faceLeft - faceRight) * turn;
+    }
+
+    if (progress < 0.975) return faceLeft;
+
+    const turn = smoothStep((progress - 0.975) / 0.025);
+    return faceLeft + (faceRight - faceLeft) * turn;
+  }
+
+  function updateFacing() {
+    if (!viewer) {
+      facingFrame = 0;
+      return;
+    }
+
+    if (!routeAnimation) {
+      routeAnimation = walker.getAnimations().find(
+        (animation) => animation.animationName === 'hero-skin-route',
+      ) || null;
+    }
+
+    const progress = routeAnimation?.effect?.getComputedTiming().progress;
+    viewer.playerObject.rotation.y = typeof progress === 'number'
+      ? facingAt(progress)
+      : faceRight;
+    facingFrame = window.requestAnimationFrame(updateFacing);
+  }
 
   function resizeViewer() {
     if (!viewer || resizeFrame) return;
@@ -25,12 +66,17 @@
       window.cancelAnimationFrame(resizeFrame);
       resizeFrame = 0;
     }
+    if (facingFrame) {
+      window.cancelAnimationFrame(facingFrame);
+      facingFrame = 0;
+    }
 
     if (viewer) {
       viewer.dispose();
       viewer = null;
     }
 
+    routeAnimation = null;
     walker.classList.remove('is-rendered');
   }
 
@@ -52,12 +98,15 @@
         animation: walking,
       });
 
-      activeViewer.animation.speed = 1.2;
+      activeViewer.animation.speed = 1.65;
       viewer = activeViewer;
       activeViewer.loadSkin('/assets/xianggg_-skin.png', { model: 'slim' })
         .then(() => {
           if (viewer === activeViewer && !motionPreference.matches) {
             walker.classList.add('is-rendered');
+            if (!facingFrame) {
+              facingFrame = window.requestAnimationFrame(updateFacing);
+            }
           }
         })
         .catch((error) => {
