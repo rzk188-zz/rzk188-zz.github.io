@@ -76,8 +76,10 @@
           <a href="#plot-world">畫布世界指令</a>
           <a href="#tree-chopping">一鍵砍樹</a>
           <a href="#cosmetics">外觀造型</a>
-          <a href="#pet-mounts">寵物與坐騎</a>
+          <a href="#pet-system">寵物系統</a>
+          <a href="#pet-mounts">坐騎系統</a>
           <a href="#social-romance">社交情緣</a>
+          <a href="#local-chat">附近聊天</a>
           <a href="#elevator">電梯功能</a>
           <a href="#chest-lock">鎖箱</a>
           <a href="#item-naming">物品命名</a>
@@ -318,23 +320,60 @@
             </article>
           </div>
         </section>
-        <section class="guide-section server-guide-section" id="pet-mounts" data-guide-section>
+        <section class="guide-section server-guide-section" id="pet-system" data-guide-section>
           <header class="guide-section-heading">
             <p>09 · SERVER GUIDE</p>
-            <h2>寵物與坐騎</h2>
-            <span>開啟寵物介面、切換外觀或騎乘。</span>
+            <h2>寵物系統</h2>
+            <span>捕捉、召喚、管理寵物並了解技能與培養方式。</span>
           </header>
           <div class="server-guide-grid">
-            <article class="server-guide-card" data-guide-card data-search="寵物 坐騎 蹲下 右鍵 外觀 騎乘">
-              <span>寵物與坐騎</span>
-              <h3>管理寵物或開始騎乘</h3>
-              <p>對寵物<strong>蹲下並按右鍵</strong>開啟介面，再切換外觀或進行騎乘。</p>
+            <article class="server-guide-card guide-card-wide" data-guide-card data-search="寵物 pet pcst petc petname petrelease petstore petswitch petinfo petrespawn petskill petbehavior petinventory 栓繩 捕捉 召喚 技能 經驗 等級 寵物背包">
+              <span>寵物系統</span>
+              <h3>寵物指令與培養</h3>
+              <p>手持<strong>栓繩</strong>擊殺目標生物可嘗試捕捉並綁定為寵物；部分稀有生物可能無法捕捉。</p>
+              <details class="guide-accordion">
+                <summary>展開寵物系統完整指令</summary>
+                <div class="guide-command-groups">
+                  <section>
+                    <h4>基本指令</h4>
+                    <dl class="guide-command-list">
+                      <div><dt><code data-copy-command>/pcst</code></dt><dd>選擇寵物技能</dd></div>
+                      <div><dt><code data-copy-command>/petc</code></dt><dd>召喚你的寵物到身邊</dd></div>
+                      <div><dt><code data-copy-command>/petname &lt;名稱&gt;</code></dt><dd>幫寵物取名字</dd></div>
+                      <div class="guide-command-danger"><dt><code data-copy-command>/petrelease</code></dt><dd><strong>放生寵物，無法恢復，執行前請確認。</strong></dd></div>
+                      <div><dt><code data-copy-command>/petstore</code></dt><dd>將寵物收進寵物槽</dd></div>
+                      <div><dt><code data-copy-command>/petswitch</code></dt><dd>開啟寵物槽</dd></div>
+                      <div><dt><code data-copy-command>/petinfo</code></dt><dd>查看寵物資訊</dd></div>
+                      <div><dt><code data-copy-command>/petrespawn</code></dt><dd>重生死掉的寵物</dd></div>
+                      <div><dt><code data-copy-command>/petskill</code></dt><dd>查看技能加成</dd></div>
+                      <div><dt><code data-copy-command>/petbehavior &lt;模式&gt;</code></dt><dd>選擇寵物模式</dd></div>
+                      <div><dt><code data-copy-command>/petinventory</code></dt><dd>開啟寵物背包</dd></div>
+                    </dl>
+                  </section>
+                </div>
+                <p class="guide-inline-note">寵物會透過戰鬥取得經驗；升級可提升血量、傷害與技能，不同技能樹會影響寵物功能。</p>
+                <p class="guide-inline-warning"><strong>注意事項：</strong>一次只能擁有一隻主動寵物；放生後無法恢復，請謹慎操作。大多數生物可捕捉。寵物可協助戰鬥、拾取物品或作為背包。</p>
+              </details>
+            </article>
+          </div>
+        </section>
+        <section class="guide-section server-guide-section" id="pet-mounts" data-guide-section>
+          <header class="guide-section-heading">
+            <p>10 · SERVER GUIDE</p>
+            <h2>坐騎系統</h2>
+            <span>查看與可騎乘寵物互動的方式。</span>
+          </header>
+          <div class="server-guide-grid">
+            <article class="server-guide-card" data-guide-card data-search="坐騎 騎乘 蹲下 右鍵 寵物互動">
+              <span>坐騎系統</span>
+              <h3>與寵物互動並騎乘</h3>
+              <p>對可騎乘的寵物<strong>蹲下並按右鍵</strong>開啟介面，再選擇騎乘。</p>
             </article>
           </div>
         </section>
         <section class="guide-section server-guide-section" id="social-romance" data-guide-section>
           <header class="guide-section-heading">
-            <p>10 · SERVER GUIDE</p>
+            <p>11 · SERVER GUIDE</p>
             <h2>社交情緣</h2>
             <span>好友與情緣親密度、任務、等級與排行榜。</span>
           </header>
@@ -351,9 +390,23 @@
             </article>
           </div>
         </section>
+        <section class="guide-section server-guide-section" id="local-chat" data-guide-section>
+          <header class="guide-section-heading">
+            <p>12 · SERVER GUIDE</p>
+            <h2>附近聊天</h2>
+            <span>將聊天訊息限定顯示給附近玩家。</span>
+          </header>
+          <div class="server-guide-grid">
+            <article class="server-guide-card" data-guide-card data-search="附近聊天 localchat 本地 聊天 範圍 距離 20格">
+              <span>附近聊天</span>
+              <h3>只與 20 格內玩家聊天</h3>
+              <p>使用 <code data-copy-command>/localchat</code> 啟用後，聊天訊息只會顯示給 20 格內的玩家。</p>
+            </article>
+          </div>
+        </section>
         <section class="guide-section server-guide-section" id="elevator" data-guide-section>
           <header class="guide-section-heading">
-            <p>11 · SERVER GUIDE</p>
+            <p>13 · SERVER GUIDE</p>
             <h2>電梯功能</h2>
             <span>使用鐵方塊電梯上下樓。</span>
           </header>
@@ -367,7 +420,7 @@
         </section>
         <section class="guide-section server-guide-section" id="chest-lock" data-guide-section>
           <header class="guide-section-heading">
-            <p>12 · SERVER GUIDE</p>
+            <p>14 · SERVER GUIDE</p>
             <h2>鎖箱</h2>
             <span>上鎖容器，管理可開啟的玩家名單。</span>
           </header>
@@ -385,7 +438,7 @@
         </section>
         <section class="guide-section server-guide-section" id="item-naming" data-guide-section>
           <header class="guide-section-heading">
-            <p>13 · SERVER GUIDE</p>
+            <p>15 · SERVER GUIDE</p>
             <h2>物品命名</h2>
             <span>手持物品後使用 /sign 指令命名。</span>
           </header>
@@ -399,7 +452,7 @@
         </section>
         <section class="guide-section server-guide-section" id="container-carry" data-guide-section>
           <header class="guide-section-heading">
-            <p>14 · SERVER GUIDE</p>
+            <p>16 · SERVER GUIDE</p>
             <h2>舉起箱子</h2>
             <span>搬運箱子、木桶與終界箱。</span>
           </header>
@@ -413,7 +466,7 @@
         </section>
         <section class="guide-section server-guide-section" id="chest-shop" data-guide-section>
           <header class="guide-section-heading">
-            <p>15 · SERVER GUIDE</p>
+            <p>17 · SERVER GUIDE</p>
             <h2>箱子商城</h2>
             <span>建立買賣商店並修改商店設定。</span>
           </header>
@@ -431,7 +484,7 @@
         </section>
         <section class="guide-section server-guide-section" id="player-teleport" data-guide-section>
           <header class="guide-section-heading">
-            <p>16 · SERVER GUIDE</p>
+            <p>18 · SERVER GUIDE</p>
             <h2>玩家傳送</h2>
             <span>傳送至玩家、邀請玩家前來與處理傳送請求。</span>
           </header>
@@ -452,7 +505,7 @@
         </section>
         <section class="guide-section server-guide-section" id="fair-play" data-guide-section>
           <header class="guide-section-heading">
-            <p>17 · SERVER GUIDE</p>
+            <p>19 · SERVER GUIDE</p>
             <h2>伺服器規範</h2>
             <span>公平遊玩、保護他人建築並維護伺服器穩定。</span>
           </header>
@@ -467,7 +520,7 @@
         </section>
         <section class="guide-section server-guide-section" id="discord-support" data-guide-section>
           <header class="guide-section-heading">
-            <p>18 · SERVER GUIDE</p>
+            <p>20 · SERVER GUIDE</p>
             <h2>Discord 社群</h2>
             <span>查看公告或在社群中尋求協助。</span>
           </header>
